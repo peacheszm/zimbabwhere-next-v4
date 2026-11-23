@@ -5,14 +5,10 @@ import {
   IconBrandTwitter,
   IconBrandInstagram,
   IconPlayerPlayFilled,
-  IconWorldWww,
 } from "@tabler/icons-react";
 import { extractVideoId, getYouTubeThumbnail } from "@/lib/utils/youtube";
-import { cleanWebsiteUrl } from "@/lib/utils/url";
 
 export default function WebSocial({ post }) {
-  const websiteUrl = cleanWebsiteUrl(post.acf?.business_website);
-
   const videos = (
     Array.isArray(post.acf?.youtube_videos) ? post.acf.youtube_videos : []
   )
@@ -46,23 +42,6 @@ export default function WebSocial({ post }) {
           />
         )}
       </div>
-      {/* Visit website */}
-      {websiteUrl && (
-        <div className="business_website btn_group">
-          <a
-            className="btn btn-green"
-            href={websiteUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span className="icon">
-              <IconWorldWww size={26} />
-            </span>
-            Visit Website
-          </a>
-        </div>
-      )}
-
       <div className="desktop_only">
         <Categorys post={post} />
       </div>

@@ -6,58 +6,6 @@
       display: none;
     }
   }
-  // Brand green, full width and bigger than the old grey button so it is
-  // easy to spot
-  .business_website {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 24px;
-
-    a {
-      display: flex;
-      width: 100%;
-      min-height: 52px;
-      padding: 12px 20px;
-      background: #32cd32;
-      align-items: center;
-      justify-content: center;
-      border-radius: 8px;
-      white-space: nowrap;
-      color: #000;
-      font-family: Roboto;
-      font-size: 18px;
-      font-weight: 700;
-      line-height: 24px;
-      text-transform: none;
-      @include transition($transition-base);
-
-      &:hover {
-        background: #2cb75f;
-      }
-
-      &:focus-visible {
-        outline: 2px solid #b9db96;
-        outline-offset: 2px;
-      }
-
-      .icon {
-        height: auto;
-        // The global .icon caps its width at 24px
-        max-width: none;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-right: 10px;
-      }
-
-      svg {
-        width: 26px;
-        height: 26px;
-      }
-    }
-  }
-
   // Thumbnails of the business videos, so each one can be told apart
   .business_videos {
     margin-top: 24px;
