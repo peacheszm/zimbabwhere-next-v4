@@ -13,27 +13,18 @@ export default function PremiumListingUpsell({
       <h4>Get seen first with a Premium Listing</h4>
       <ul>
         <li>
-          Be listed in the Premium section, above all the free listed
-          companies.
+          Be listed in the Premium section, above all the free listed companies.
         </li>
         <li>
-          Your company images are showcased right in the listing, so people
-          see who you are and what you do at a glance.
+          Your company images are showcased right in the listing, so people see
+          who you are and what you do at a glance.
         </li>
         <li>
           Your Premium Listing is linked to every business heading you select
           for your business, for the whole year.
         </li>
       </ul>
-      {headingCount > 0 && (
-        <p className="premium_heading_count">
-          Right now that's{" "}
-          <strong>
-            {headingCount} {headingCount === 1 ? "heading" : "headings"}
-          </strong>
-          . Buy extra headings above and Premium covers those too.
-        </p>
-      )}
+
       <BuyButton title="$450 / Year" subTitle="Buy Premium Listing" />
     </div>
   );

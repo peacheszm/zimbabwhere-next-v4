@@ -29,3 +29,55 @@
     }
   }
 }
+
+// Shown when the person has no advertising packages yet, points them to the
+// page where they can buy one
+.advert_prompt {
+  margin-top: 24px;
+  padding: 24px;
+  background: #000;
+  border-bottom: 2px solid #2cb75f;
+
+  h3 {
+    margin-bottom: 12px;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 140%;
+  }
+
+  ul {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 0;
+    border-top: 1px solid #2e2e2e;
+
+    strong {
+      font-size: 15px;
+    }
+
+    span {
+      font-size: 13px;
+      line-height: 130%;
+      color: #bbb;
+    }
+  }
+
+  .btn_group {
+    margin-top: 20px;
+
+    .btn {
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 8px;
+    }
+  }
+}

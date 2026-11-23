@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import Select from "react-select";
 import { selectBusinessForAdvertisement } from "@/lib/endpoints/paid-listings";
 import NoticeMessage from "@/components/global/Notice";
@@ -46,9 +47,28 @@ export default function PaidAdverts({
     return (
       <div className="paid_adverts_container">
         <NoticeMessage title="No Paid Advertising Found" />
-        <p style={{ marginTop: "10px", color: "#666" }}>
-          You don't have any active advertising packages at the moment.
-        </p>
+
+        <div className="advert_prompt">
+          <h3>Get your business seen by more customers</h3>
+          <p>
+            You don't have any active advertising packages at the moment.
+            Advertising packages put your business in front of more people on
+            Zimbabwhere:
+          </p>
+          <ul>
+            {Object.entries(AD_TYPE_INFO).map(([key, info]) => (
+              <li key={key}>
+                <strong>{info.title}</strong>
+                <span>{info.description}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="btn_group">
+            <Link href="/premium-services" className="btn">
+              Buy Advertising
+            </Link>
+          </div>
+        </div>
       </div>
     );
   }
