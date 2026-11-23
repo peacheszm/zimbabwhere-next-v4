@@ -118,8 +118,10 @@ export default function GetQuote({ cats, towns, business }) {
   })();
 
   // Listings aren't limited to Zimbabwe, so say so before the quote goes out.
-  // Not shown when the quote only goes to the one business the person chose.
-  const showOutsideZimbabweNotice = !business || sendToOthers;
+  // The listing `country` field is "Zimbabwe" on every record, so we can't tell
+  // which businesses are abroad and the notice is always shown. The wording
+  // changes when the quote only goes to the one business the person chose.
+  const sendsToOneBusinessOnly = Boolean(business) && !sendToOthers;
 
   const idealStartOptions = [
     { value: "1", label: "On a specific date" },
@@ -533,16 +535,15 @@ export default function GetQuote({ cats, towns, business }) {
             </div>
           </div>
 
-          {showOutsideZimbabweNotice && (
-            <div className="form_row">
-              <div className="outside_zim_notice" role="note">
-                <strong>Please note:</strong> businesses from outside Zimbabwe,
-                for example South Africa, are also listed on Zimbabwhere. Your
-                quote may be sent to them as well as to Zimbabwean businesses,
-                so you could get replies from companies outside Zimbabwe.
-              </div>
+          <div className="form_row">
+            <div className="outside_zim_notice" role="note">
+              <strong>Please note:</strong> businesses from outside Zimbabwe,
+              for example South Africa, are also listed on Zimbabwhere.{" "}
+              {sendsToOneBusinessOnly
+                ? "This business may be based outside Zimbabwe, so your reply could come from a company outside Zimbabwe."
+                : "Your quote may be sent to them as well as to Zimbabwean businesses, so you could get replies from companies outside Zimbabwe."}
             </div>
-          )}
+          </div>
 
           {submitError && (
             <div className="form_row error_box">

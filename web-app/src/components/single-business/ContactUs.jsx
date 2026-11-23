@@ -1,9 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   IconPhone,
   IconBrandWhatsapp,
   IconMail,
-  IconFileText,
   IconWorldWww,
 } from "@tabler/icons-react";
 
@@ -39,7 +39,7 @@ export default function ContactUs({ post }) {
           {/* Primary action first, the direct contact options sit below it */}
           <Link href={quoteHref} className="contact_action quote">
             <span className="icon">
-              <IconFileText size={22} />
+              <Image src="/img/logo.png" alt="" width={32} height={32} />
             </span>
             <span className="text">
               <span className="label">Get a Quote</span>

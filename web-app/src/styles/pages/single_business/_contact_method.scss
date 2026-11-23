@@ -102,6 +102,13 @@
     .icon {
       background: #000;
       color: #32cd32;
+
+      // The Zimbabwhere logo; it has its own padding so it can fill the circle
+      img {
+        width: 32px;
+        height: 32px;
+        object-fit: contain;
+      }
     }
 
     .label {
