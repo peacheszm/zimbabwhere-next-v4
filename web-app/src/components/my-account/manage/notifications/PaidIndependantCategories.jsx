@@ -3,6 +3,7 @@ import { useState } from "react";
 import Select from "react-select";
 import Link from "next/link";
 import { updateCurrentUserNotifications } from "@/lib/endpoints/account";
+import { findHeadingOption, getHeadingId } from "@/lib/utils/headingId";
 
 export default function PaidIndependantCategories({
   cats = [],
@@ -61,7 +62,17 @@ export default function PaidIndependantCategories({
             paid_categories: newCategories.map((c) => c.value),
           };
         }
-        return order;
+        // The whole list is saved in one go, so send the other orders back
+        // with plain heading ids too, not the term objects WordPress gave us
+        return {
+          ...order,
+          paid_categories: (Array.isArray(order.paid_categories)
+            ? order.paid_categories
+            : []
+          )
+            .map(getHeadingId)
+            .filter(Boolean),
+        };
       });
 
       // 2. Prepare payload (backend expects the whole sign_up_to_notifications array)
@@ -100,12 +111,7 @@ export default function PaidIndependantCategories({
         const initialValue = (
           Array.isArray(order.paid_categories) ? order.paid_categories : []
         )
-          .map((cat) => {
-            const catId = typeof cat === "object" ? cat.term_id : cat;
-            return (allCats || cats).find(
-              (c) => c.value === catId || c.value === String(catId),
-            );
-          })
+          .map((cat) => findHeadingOption(allCats || cats, cat))
           .filter(Boolean);
 
         return (
@@ -168,8 +174,8 @@ function OrderRow({
               onChange={(val) => setSelected(val || [])}
               isOptionDisabled={() => selected.length >= limit}
               // Keep the list open so several headings can be picked in one
-              // go; it closes itself once the last allowed heading is chosen
-              closeMenuOnSelect={selected.length + 1 < limit}
+              // go; it closes only once the last allowed heading is chosen
+              closeMenuOnSelect={selected.length + 1 >= limit}
               placeholder="Search/Select Categories"
               classNamePrefix="react-select"
               isDisabled={expired || isUpdating}

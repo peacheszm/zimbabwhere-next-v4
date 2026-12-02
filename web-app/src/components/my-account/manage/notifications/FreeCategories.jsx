@@ -5,6 +5,7 @@ import Link from "next/link";
 import Select from "react-select";
 import { updateCurrentUserNotifications } from "@/lib/endpoints/account";
 import { decodeHtml } from "@/lib/utils/decodeHtml";
+import { findHeadingOption } from "@/lib/utils/headingId";
 
 const decodeCat = (cat) => ({ ...cat, label: decodeHtml(cat.label) });
 
@@ -23,13 +24,8 @@ export default function FreeCategories({
 
   // Initialize selected categories from userData
   const initialCategories = (userData.data?.users_free_categories || [])
-    .map((cat) => {
-      // Handle both object structure (term_id) and simple ID
-      const catId = typeof cat === "object" ? cat.term_id : cat;
-      return lookupCats.find(
-        (c) => c.value === catId || c.value === String(catId),
-      );
-    })
+    // The API sends { id, name, slug }, other fields send term_id or a bare id
+    .map((cat) => findHeadingOption(lookupCats, cat))
     .filter(Boolean)
     .map(decodeCat);
 
@@ -99,8 +95,8 @@ export default function FreeCategories({
                     options={cats.map(decodeCat)}
                     isOptionDisabled={() => selectedCategories.length >= 3}
                     // Keep the list open so several headings can be picked in
-                    // one go; it closes once the third one is chosen
-                    closeMenuOnSelect={selectedCategories.length + 1 < 3}
+                    // one go; it closes only once the third one is chosen
+                    closeMenuOnSelect={selectedCategories.length + 1 >= 3}
                     placeholder="Search/Select Categories"
                     classNamePrefix="react-select"
                   />
