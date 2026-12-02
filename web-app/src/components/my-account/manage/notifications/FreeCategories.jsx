@@ -17,6 +17,16 @@ export default function FreeCategories({
 }) {
   const [submitError, setSubmitError] = useState(null);
   const [submitSuccess, setSubmitSuccess] = useState(false);
+  // What is typed in the picker. react-select wipes it every time an option
+  // is picked, which sent the list back to "everything" and made people type
+  // their search again for each heading. Keep it until the list closes.
+  const [searchText, setSearchText] = useState("");
+  const handleSearchChange = (value, { action }) => {
+    if (action === "input-change") setSearchText(value);
+    else if (action === "menu-close" || action === "input-blur") {
+      setSearchText("");
+    }
+  };
 
   // cats = headings that can be picked, allCats = every heading, so a heading
   // the user already has (e.g. a parent heading) still shows as selected
@@ -97,6 +107,8 @@ export default function FreeCategories({
                     // Keep the list open so several headings can be picked in
                     // one go; it closes only once the third one is chosen
                     closeMenuOnSelect={selectedCategories.length + 1 >= 3}
+                    inputValue={searchText}
+                    onInputChange={handleSearchChange}
                     placeholder="Search/Select Categories"
                     classNamePrefix="react-select"
                   />
