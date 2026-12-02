@@ -167,6 +167,9 @@ function OrderRow({
               value={selected}
               onChange={(val) => setSelected(val || [])}
               isOptionDisabled={() => selected.length >= limit}
+              // Keep the list open so several headings can be picked in one
+              // go; it closes itself once the last allowed heading is chosen
+              closeMenuOnSelect={selected.length + 1 < limit}
               placeholder="Search/Select Categories"
               classNamePrefix="react-select"
               isDisabled={expired || isUpdating}

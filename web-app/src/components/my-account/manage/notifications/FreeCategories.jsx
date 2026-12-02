@@ -98,6 +98,9 @@ export default function FreeCategories({
                     isMulti
                     options={cats.map(decodeCat)}
                     isOptionDisabled={() => selectedCategories.length >= 3}
+                    // Keep the list open so several headings can be picked in
+                    // one go; it closes once the third one is chosen
+                    closeMenuOnSelect={selectedCategories.length + 1 < 3}
                     placeholder="Search/Select Categories"
                     classNamePrefix="react-select"
                   />

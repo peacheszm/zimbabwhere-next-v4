@@ -27,13 +27,21 @@ export function initOneSignal() {
       allowLocalhostAsSecureOrigin: true,
       // One service worker for the whole site (see public/sw.js). Two workers
       // on the same scope replace each other, which breaks push.
+      //
+      // OneSignal ignores serviceWorkerPath/serviceWorkerParam and uses the
+      // worker name saved in the OneSignal dashboard (OneSignalSDKWorker.js)
+      // unless this flag is on. Without it, OneSignal and our own sw.js kept
+      // replacing each other on every page load.
+      serviceWorkerOverrideForTypical: true,
       serviceWorkerPath: "sw.js",
       serviceWorkerParam: { scope: "/" },
     })
       .then(() => OneSignal)
       .catch((error) => {
-        // Let the next caller try again
-        initPromise = null;
+        // Keep the failed promise so every caller fails straight away with
+        // the same error. Calling OneSignal.init() a second time only throws
+        // "SDK already initialized", so a retry here could never recover; a
+        // page reload is the real retry.
         throw error;
       });
   }

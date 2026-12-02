@@ -158,6 +158,14 @@ export default function NotificationPrompt({
             and choose <strong>Allow</strong>.
           </p>
         )}
+        {step === "setup" && (
+          <p
+            role="status"
+            style={{ margin: "0.5rem 0 0 0", color: "#166534", fontSize: "0.9rem" }}
+          >
+            Allowed. Finishing setup, this takes a few seconds...
+          </p>
+        )}
         {error && (
           <p
             role="alert"
@@ -187,10 +195,10 @@ export default function NotificationPrompt({
               border: "none",
               background: "#e63946",
               color: "white",
-              // Only the short sign-up step is a real "wait"; while the browser
-              // prompt is open the button stays clickable, so it never traps
-              // anyone behind a spinner
-              cursor: step === "setup" ? "wait" : "pointer",
+              // No spinning "wait" cursor: on a Mac it is the rolling wheel and
+              // looks like a freeze. The button text and the line below say
+              // what is happening instead.
+              cursor: step === "setup" ? "default" : "pointer",
               fontWeight: 500,
               opacity: step ? 0.7 : 1,
             }}

@@ -12,6 +12,11 @@ const ASSETS_TO_CACHE = [
 ];
 
 self.addEventListener("install", (event) => {
+  // Take over as soon as this version is installed. Without this a new worker
+  // sits in "waiting" until every tab on the site is closed (OneSignal's own
+  // worker never skips the wait), so people kept running a stale worker.
+  self.skipWaiting();
+
   // Cache each file on its own. addAll() fails the whole install if a single
   // file can't be fetched, and a worker that never installs also takes push
   // notifications (OneSignal) down with it.
@@ -49,14 +54,18 @@ self.addEventListener("fetch", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.map((cacheName) => {
-          if (cacheName !== CACHE_NAME) {
-            return caches.delete(cacheName);
-          }
-        }),
-      );
-    }),
+    Promise.all([
+      // Start controlling the open tabs now, not on the next page load
+      self.clients.claim(),
+      caches.keys().then((cacheNames) => {
+        return Promise.all(
+          cacheNames.map((cacheName) => {
+            if (cacheName !== CACHE_NAME) {
+              return caches.delete(cacheName);
+            }
+          }),
+        );
+      }),
+    ]),
   );
 });
