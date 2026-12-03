@@ -29,8 +29,11 @@
     border-radius: 10px;
   }
 
+  // The site-wide img rule is width: 100%, which stretched the icon
   .app_banner_icon {
-    flex: 0 0 auto;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
     border-radius: 10px;
   }
 
@@ -57,7 +60,17 @@
     color: #fff;
   }
 
+  // The site-wide svg rule is width: 100%, so give every icon here its size
+  svg {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+  }
+
   .app_banner_share {
+    display: inline;
+    width: 16px;
+    height: 16px;
     vertical-align: -3px;
   }
 
