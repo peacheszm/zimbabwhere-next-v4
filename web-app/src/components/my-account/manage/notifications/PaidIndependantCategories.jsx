@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import Select from "react-select";
+import HeadingPicker from "@/components/ui/HeadingPicker";
 import Link from "next/link";
 import { updateCurrentUserNotifications } from "@/lib/endpoints/account";
 import { findHeadingOption, getHeadingId } from "@/lib/utils/headingId";
@@ -149,15 +149,6 @@ function OrderRow({
   onUpdate,
 }) {
   const [selected, setSelected] = useState(initialValue);
-  // Keep what was typed while picking, so the search doesn't have to be
-  // typed again after every heading; it clears when the list closes
-  const [searchText, setSearchText] = useState("");
-  const handleSearchChange = (value, { action }) => {
-    if (action === "input-change") setSearchText(value);
-    else if (action === "menu-close" || action === "input-blur") {
-      setSearchText("");
-    }
-  };
 
   return (
     <div className={`account_selector ${expired ? "expired" : ""}`}>
@@ -176,19 +167,12 @@ function OrderRow({
         <div className="form_wrapper">
           <div className="form_row">
             <label>Paid Headings</label>
-            <Select
-              isMulti
+            <HeadingPicker
               options={cats}
               value={selected}
-              onChange={(val) => setSelected(val || [])}
-              isOptionDisabled={() => selected.length >= limit}
-              // Keep the list open so several headings can be picked in one
-              // go; it closes only once the last allowed heading is chosen
-              closeMenuOnSelect={selected.length + 1 >= limit}
-              inputValue={searchText}
-              onInputChange={handleSearchChange}
+              onChange={setSelected}
+              limit={limit}
               placeholder="Search/Select Categories"
-              classNamePrefix="react-select"
               isDisabled={expired || isUpdating}
             />
             {selected.length === limit && !expired && (

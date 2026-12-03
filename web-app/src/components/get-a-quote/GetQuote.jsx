@@ -9,6 +9,7 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 
 import Dropzone from "@/components/ui/Dropzone";
+import HeadingPicker from "@/components/ui/HeadingPicker";
 import { createQuote } from "@/lib/endpoints/quotes";
 
 import { useModal } from "@/contexts/ModalContext";
@@ -28,17 +29,7 @@ export default function GetQuote({ cats, towns, business }) {
 
   const { openModal, closeModal } = useModal();
   const [isManualSubmitting, setIsManualSubmitting] = useState(false);
-  const [categoryInputValue, setCategoryInputValue] = useState("");
   const [submitError, setSubmitError] = useState(null);
-
-  const decodedCats = useMemo(
-    () =>
-      cats.map((cat) => ({
-        ...cat,
-        label: decodeHtml(cat.label),
-      })),
-    [cats],
-  );
 
   const decodedTowns = useMemo(
     () =>
@@ -343,24 +334,14 @@ export default function GetQuote({ cats, towns, business }) {
                 control={control}
                 rules={{ required: "Choose at least one heading" }}
                 render={({ field }) => (
-                  <Select
-                    {...field}
+                  <HeadingPicker
                     inputId="quote_from_category"
-                    isMulti
-                    closeMenuOnSelect={false}
-                    // On touch devices this defaults to true, which blurs the
-                    // field after each tap and closes the menu anyway
-                    blurInputOnSelect={false}
-                    inputValue={categoryInputValue}
-                    onInputChange={(val, { action }) => {
-                      if (action !== "set-value") {
-                        setCategoryInputValue(val);
-                      }
-                    }}
-                    options={decodedCats}
-                    onChange={(val) => field.onChange(val)}
+                    name={field.name}
+                    value={field.value}
+                    onChange={field.onChange}
+                    onBlur={field.onBlur}
+                    options={cats}
                     placeholder="Choose multiple headings to reach as many companies as possible…"
-                    classNamePrefix="react-select"
                     menuPlacement="top"
                   />
                 )}

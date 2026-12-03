@@ -1,8 +1,9 @@
 "use client";
 import { useState } from "react";
-import Select from "react-select";
+import HeadingPicker from "@/components/ui/HeadingPicker";
 import { updateCurrentUserNotifications } from "@/lib/endpoints/account";
 import Link from "next/link";
+import { findHeadingOption, getHeadingId } from "@/lib/utils/headingId";
 
 export default function PaidBusinessCategories({
   cats = [],
@@ -61,7 +62,17 @@ export default function PaidBusinessCategories({
             paid_categories: newCategories.map((c) => c.value),
           };
         }
-        return order;
+        // The whole list is saved in one go, so send the other orders back
+        // with plain heading ids too, not the term objects WordPress gave us
+        return {
+          ...order,
+          paid_categories: (Array.isArray(order.paid_categories)
+            ? order.paid_categories
+            : []
+          )
+            .map(getHeadingId)
+            .filter(Boolean),
+        };
       });
 
       // 2. Prepare payload (backend expects the specific array we are updating)
@@ -100,12 +111,7 @@ export default function PaidBusinessCategories({
         const initialValue = (
           Array.isArray(order.paid_categories) ? order.paid_categories : []
         )
-          .map((cat) => {
-            const catId = typeof cat === "object" ? cat.term_id : cat;
-            return (allCats || cats).find(
-              (c) => c.value === catId || c.value === String(catId)
-            );
-          })
+          .map((cat) => findHeadingOption(allCats || cats, cat))
           .filter(Boolean);
 
         return (
@@ -161,14 +167,12 @@ function OrderRow({
         <div className="form_wrapper">
           <div className="form_row">
             <label>Paid Headings</label>
-            <Select
-              isMulti
+            <HeadingPicker
               options={cats}
               value={selected}
-              onChange={(val) => setSelected(val || [])}
-              isOptionDisabled={() => selected.length >= limit}
+              onChange={setSelected}
+              limit={limit}
               placeholder="Search/Select Categories"
-              classNamePrefix="react-select"
               isDisabled={expired || isUpdating}
             />
             {selected.length === limit && !expired && (

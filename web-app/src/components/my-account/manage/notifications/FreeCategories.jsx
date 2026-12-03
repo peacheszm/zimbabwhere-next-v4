@@ -2,12 +2,9 @@
 import { useState, useEffect } from "react";
 import { useForm, Controller } from "react-hook-form";
 import Link from "next/link";
-import Select from "react-select";
+import HeadingPicker from "@/components/ui/HeadingPicker";
 import { updateCurrentUserNotifications } from "@/lib/endpoints/account";
-import { decodeHtml } from "@/lib/utils/decodeHtml";
 import { findHeadingOption } from "@/lib/utils/headingId";
-
-const decodeCat = (cat) => ({ ...cat, label: decodeHtml(cat.label) });
 
 export default function FreeCategories({
   cats = [],
@@ -17,17 +14,6 @@ export default function FreeCategories({
 }) {
   const [submitError, setSubmitError] = useState(null);
   const [submitSuccess, setSubmitSuccess] = useState(false);
-  // What is typed in the picker. react-select wipes it every time an option
-  // is picked, which sent the list back to "everything" and made people type
-  // their search again for each heading. Keep it until the list closes.
-  const [searchText, setSearchText] = useState("");
-  const handleSearchChange = (value, { action }) => {
-    if (action === "input-change") setSearchText(value);
-    else if (action === "menu-close" || action === "input-blur") {
-      setSearchText("");
-    }
-  };
-
   // cats = headings that can be picked, allCats = every heading, so a heading
   // the user already has (e.g. a parent heading) still shows as selected
   const lookupCats = allCats || cats;
@@ -36,8 +22,7 @@ export default function FreeCategories({
   const initialCategories = (userData.data?.users_free_categories || [])
     // The API sends { id, name, slug }, other fields send term_id or a bare id
     .map((cat) => findHeadingOption(lookupCats, cat))
-    .filter(Boolean)
-    .map(decodeCat);
+    .filter(Boolean);
 
   const {
     control,
@@ -99,18 +84,14 @@ export default function FreeCategories({
                     val.length <= 3 || "Maximum 3 headings allowed",
                 }}
                 render={({ field }) => (
-                  <Select
-                    {...field}
-                    isMulti
-                    options={cats.map(decodeCat)}
-                    isOptionDisabled={() => selectedCategories.length >= 3}
-                    // Keep the list open so several headings can be picked in
-                    // one go; it closes only once the third one is chosen
-                    closeMenuOnSelect={selectedCategories.length + 1 >= 3}
-                    inputValue={searchText}
-                    onInputChange={handleSearchChange}
+                  <HeadingPicker
+                    name={field.name}
+                    value={field.value}
+                    onChange={field.onChange}
+                    onBlur={field.onBlur}
+                    options={cats}
+                    limit={3}
                     placeholder="Search/Select Categories"
-                    classNamePrefix="react-select"
                   />
                 )}
               />

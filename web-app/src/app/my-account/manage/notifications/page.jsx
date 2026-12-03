@@ -19,6 +19,7 @@ import BuyButton from "@/components/global/BuyButton";
 import DoubleUpOffer from "@/components/global/DoubleUpOffer";
 import DoubleUpPopup from "@/components/global/DoubleUpPopup";
 import PremiumListingUpsell from "@/components/global/PremiumListingUpsell";
+import NotificationPrompt from "@/components/ui/NotificationPrompt";
 import {
   IconMenu2,
   IconX,
@@ -50,6 +51,10 @@ export default async function ManageNotifications() {
       <DoubleUpPopup storageKey="double_up_popup_account" />
       <div className="container">
         <main className="main">
+          {/* Headings only help if the person hears about new quotes, so ask
+              here too. Independents have no business, so they never see the
+              prompt on the My Businesses / Add a Business pages. */}
+          <NotificationPrompt message="Get notified when a potential customer requests a new quote under your headings." />
           {userBusiness.data?.length === 0 ? (
             <>
               <div className="page_title">
