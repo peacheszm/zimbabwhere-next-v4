@@ -23,13 +23,27 @@ export default function ThankYouQuoteModal({ clearForm }) {
           }
           onClose={() => closeModal("ThankYouQuoteModal")}
         >
+          {/* The links close the modal too: its open state lives in the
+              site-wide ModalContext, so leaving it open made it pop up again
+              the next time someone opened Get a Quote */}
           <div className="btn_group">
-            <Link href="/" className="btn btn-green">
-              View all quotes
-            </Link>
-            <button onClick={clearForm} className="btn btn-green">
+            <button type="button" onClick={clearForm} className="btn btn-green">
               Request new quote
             </button>
+            <Link
+              href="/quotes"
+              className="btn btn-green"
+              onClick={() => closeModal("ThankYouQuoteModal")}
+            >
+              View all quotes
+            </Link>
+            <Link
+              href="/"
+              className="btn btn-green"
+              onClick={() => closeModal("ThankYouQuoteModal")}
+            >
+              Back to home
+            </Link>
           </div>
         </Modal>
       )}
