@@ -1,0 +1,129 @@
+// "Get the app" banner fixed to the bottom of the screen
+// (components/global/AppBanner). Uses $offer_green from _offer_box.scss.
+.app_banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  // Under the header (10), so the open mobile menu covers it, and under
+  // modals and the page loader (90)
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  // room on the right for the close button, and for the iPhone home bar
+  padding: 12px 44px calc(12px + env(safe-area-inset-bottom)) 12px;
+  background: #1d1d1d;
+  border-top: 2px solid $offer_green;
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.45);
+  color: #fff;
+  animation: app_banner_in 0.3s ease-out;
+
+  @include media-breakpoint-up(lg) {
+    left: 16px;
+    right: auto;
+    bottom: 16px;
+    max-width: 400px;
+    padding: 14px 44px 14px 14px;
+    border: 2px solid $offer_green;
+    border-radius: 10px;
+  }
+
+  .app_banner_icon {
+    flex: 0 0 auto;
+    border-radius: 10px;
+  }
+
+  .app_banner_text {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  h4 {
+    margin: 0 0 2px;
+    color: $offer_green;
+    font-size: 15px;
+    line-height: 20px;
+  }
+
+  p {
+    margin: 0;
+    color: #ddd;
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  strong {
+    color: #fff;
+  }
+
+  .app_banner_share {
+    vertical-align: -3px;
+  }
+
+  .app_banner_button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: $offer_green;
+    color: #000;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 18px;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover {
+      filter: brightness(1.1);
+    }
+  }
+
+  .app_banner_close {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+  }
+}
+
+@keyframes app_banner_in {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+// On phones the banner spans the bottom of the screen: keep the end of the
+// page (footer links) and the OneSignal bell above it. AppBanner sets the
+// class and the height while it is showing.
+@include media-breakpoint-down(lg) {
+  html.has_app_banner body {
+    padding-bottom: var(--app-banner-height, 0px);
+  }
+
+  html.has_app_banner #onesignal-bell-container {
+    bottom: var(--app-banner-height, 0px) !important;
+  }
+}

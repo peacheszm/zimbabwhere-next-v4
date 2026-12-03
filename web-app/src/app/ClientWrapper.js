@@ -7,6 +7,7 @@ import { SearchProvider } from "@/contexts/SearchContext";
 import { UserProvider } from "@/contexts/UserContext";
 
 import DoubleUpBar from "@/components/global/DoubleUpBar";
+import AppBanner from "@/components/global/AppBanner";
 import Navigation from "@/components/global/Navigation";
 import Footer from "@/components/global/Footer";
 import CreateBusinessReview from "@/components/modals/CreateBusinessReview";
@@ -55,6 +56,7 @@ export default function ClientWrapper({ children }) {
             <Navigation />
             {children}
             <Footer />
+            <AppBanner />
             <CreateBusinessReview />
           </ModalProvider>
         </SearchProvider>
