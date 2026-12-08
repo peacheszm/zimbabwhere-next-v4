@@ -399,26 +399,6 @@ export default function GetQuote({ cats, towns, business }) {
               <span className="error_msg">{errors.ideal_start.message}</span>
             )}
           </div>
-          <div className="form_row">
-            <label htmlFor="quote_expire">Quote expiry date</label>
-            <p className="field_desc">
-              Optional. When do you want to hide this quote?
-            </p>
-            <Controller
-              name="quote_expire"
-              control={control}
-              rules={{ required: false }}
-              render={({ field }) => (
-                <DatePicker
-                  id="quote_expire"
-                  selected={field.value}
-                  onChange={(date) => field.onChange(date)}
-                  dateFormat="dd/MM/yyyy"
-                  placeholderText="Select a date"
-                />
-              )}
-            />
-          </div>
           {idealStartValue?.value === "1" && (
             <div className="form_row">
               <label htmlFor="start_date">Select a date</label>
@@ -441,6 +421,26 @@ export default function GetQuote({ cats, towns, business }) {
               )}
             </div>
           )}
+          <div className="form_row">
+            <label htmlFor="quote_expire">Quote expiry date</label>
+            <p className="field_desc">
+              Optional. When do you want to hide this quote?
+            </p>
+            <Controller
+              name="quote_expire"
+              control={control}
+              rules={{ required: false }}
+              render={({ field }) => (
+                <DatePicker
+                  id="quote_expire"
+                  selected={field.value}
+                  onChange={(date) => field.onChange(date)}
+                  dateFormat="dd/MM/yyyy"
+                  placeholderText="Select a date"
+                />
+              )}
+            />
+          </div>
 
           <div className="form_row">
             <label htmlFor="phone">How you wish to be contacted *</label>
